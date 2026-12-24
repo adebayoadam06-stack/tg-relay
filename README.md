@@ -1,6 +1,16 @@
 # Telegram report relay
 
+## Start here
+
+1. **[Download the setup guide (PDF)](https://github.com/adebayoadam06-stack/tg-relay/releases/download/v1.0.0/Telegram-Relay-Setup.pdf)** for the full walkthrough, from creating a Telegram bot to testing delivery.
+2. **[Download the Windows x64 key generator (ZIP)](https://github.com/adebayoadam06-stack/tg-relay/releases/download/v1.0.0/RelaySetup-Windows.zip)** to create the upload key for one PC. Extract the ZIP and open `RelayKeyGen.exe` once.
+3. When you have your bot token, chat ID and generated keys, use the button below to deploy your own relay.
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adebayoadam06-stack/tg-relay)
+
+The [release page](https://github.com/adebayoadam06-stack/tg-relay/releases/tag/v1.0.0) lists both downloads and the ZIP checksum. The reporting app is distributed separately.
+
+## How the relay works
 
 Send an already encrypted file from a PC to one Telegram chat. Each PC gets its own upload key. The Cloudflare Worker checks that key and forwards the document using the bot token and destination stored in Cloudflare.
 
@@ -44,7 +54,22 @@ Start with one PC and a harmless encrypted test file. You can add PCs later with
 
 4. Match the chat name and type, then copy the **id** exactly, including any minus sign. Do not use the bot username or message ID. If the list is empty, send a fresh command in the destination and try again. [Telegram getUpdates](https://core.telegram.org/bots/api#getupdates) cannot run alongside a webhook. For an existing bot, get the ID from its operator or use a dedicated bot.
 
-## 2. Generate the upload keys once
+## 2. Generate your upload key
+
+### One Windows PC
+
+1. Download the [Windows key generator](https://github.com/adebayoadam06-stack/tg-relay/releases/download/v1.0.0/RelaySetup-Windows.zip). In Downloads, right-click the ZIP and choose **Extract All**.
+2. Open `RelayKeyGen.exe` in the extracted folder. If you already ran it, use the values you saved. Each run creates a different key.
+3. Save both values in your password manager before pressing Enter to close the utility.
+
+| Generator output | Where it goes |
+| --- | --- |
+| Complete JSON line, including both braces and quotes | Cloudflare secret `RELAY_KEYS` in step 3 |
+| Individual 64-character key | App setting `RELAY_AUTH_KEY` in step 4 |
+
+Continue to [step 3](#3-deploy-the-worker). The generator works offline and is unsigned. If Windows blocks it, contact support.
+
+### Multiple PCs or other platforms
 
 For three PCs, run this on one trusted computer in a private terminal.
 
