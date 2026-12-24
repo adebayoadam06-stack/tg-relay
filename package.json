@@ -1,0 +1,25 @@
+{
+  "name": "tg-report-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BOT_TOKEN": {
+        "description": "Telegram bot token from BotFather, without the bot prefix."
+      },
+      "CHAT_ID": {
+        "description": "Numeric destination chat ID."
+      },
+      "RELAY_KEYS": {
+        "description": "JSON map of per-PC bearer tokens, e.g. {\"pc-1\":\"<64-char-hex>\"}. Paste the full JSON from -gen-keys."
+      }
+    }
+  }
+}
